@@ -117,6 +117,12 @@ fetch() {
   esac
 }
 
+# fetch_file <url> <output file>: some versions of curl exit 0 for an HTTP
+# error when --retry is given, so a download without content is a failure too.
+fetch_file() {
+  fetch "$1" "$2" && [ -s "$2" ]
+}
+
 # fetch_text <url>: body on stdout.
 fetch_text() {
   fetch "$1" - 2>/dev/null || return 1
@@ -399,9 +405,9 @@ main() {
   trap 'rm -rf "$TMP"' EXIT
   trap 'rm -rf "$TMP"; exit 130' INT TERM
 
-  fetch "$URL_BASE/$SUMS" "$TMP/$SUMS" ||
+  fetch_file "$URL_BASE/$SUMS" "$TMP/$SUMS" ||
     fail download "$TOOL $VERSION has no published checksums; the version may not exist or is still being published"
-  fetch "$URL_BASE/$ARCHIVE" "$TMP/$ARCHIVE" ||
+  fetch_file "$URL_BASE/$ARCHIVE" "$TMP/$ARCHIVE" ||
     fail download "could not download $ARCHIVE"
 
   expected=$(awk -v f="$ARCHIVE" '$2 == f || $2 == "*" f {print $1}' "$TMP/$SUMS" | head -n1 | tr 'A-F' 'a-f')

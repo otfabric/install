@@ -1,5 +1,14 @@
 # Release notes
 
+## v0.1.4
+
+**Date:** 2026-12-24
+**Previous release:** v0.1.3
+
+- `install.sh`: a file missing on the server is reported as a failed download with every version of curl. curl 8.14.1 exits 0 for an HTTP error when it may retry, and the installer then stopped one step later, saying that the checksum was missing. It installed nothing in either case; the checksum check has not changed.
+
+---
+
 ## v0.1.3
 
 **Date:** 2026-12-24

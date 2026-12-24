@@ -162,6 +162,21 @@ check "missing checksums exits 1" test "$RC" = 1
 check "missing checksums reported as download" has_request '"stage": "download"'
 check "missing checksums: archive not fetched" sh -c "! grep -q 'nosums-1.2.3-.*tar.gz' '$WORK/requests.jsonl'"
 
+# curl 8.14.1 with --retry exits 0 for an HTTP error and writes no file.
+mkdir -p "$WORK/curlbin"
+if real_curl=$(command -v curl); then
+  printf '#!/bin/sh\n"%s" "$@"\nexit 0\n' "$real_curl" >"$WORK/curlbin/curl"
+  chmod 755 "$WORK/curlbin/curl"
+  curl_path="$WORK/curlbin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin"
+  run_case nosums PATH="$curl_path"
+  check "curl hides a 404: missing checksums exits 1" test "$RC" = 1
+  check "curl hides a 404: reported as download" has_request '"stage": "download"'
+  check "curl hides a 404: archive not fetched" sh -c "! grep -q 'nosums-1.2.3-.*tar.gz' '$WORK/requests.jsonl'"
+  check "curl hides a 404: nothing installed" test ! -e "$CASE_HOME/.local/bin/nosums"
+  run_case goodtool PATH="$curl_path"
+  check "curl hides a 404: a good download installs" test "$RC" = 0
+fi
+
 run_case nomember
 check "missing member exits 1" test "$RC" = 1
 check "missing member reported as extract" has_request '"stage": "extract"'

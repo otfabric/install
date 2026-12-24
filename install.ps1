@@ -32,6 +32,7 @@
   # Generated from tools.json (make registry); tests keep the two equal.
   # >>> registry >>>
   $Registry = @{
+    'adsctl' = 'otfabric/adsctl'
     'bacnetctl' = 'otfabric/bacnetctl'
     'canbusctl' = 'otfabric/canbusctl'
     'canopenctl' = 'otfabric/canopenctl'

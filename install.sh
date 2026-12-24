@@ -28,6 +28,7 @@ OTF_INSTALLER_VERSION='@@INSTALLER_VERSION@@'
 # >>> registry >>>
 otf_repo_for() {
   case "$1" in
+    adsctl) echo otfabric/adsctl ;;
     bacnetctl) echo otfabric/bacnetctl ;;
     canbusctl) echo otfabric/canbusctl ;;
     canopenctl) echo otfabric/canopenctl ;;

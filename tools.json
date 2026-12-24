@@ -2,6 +2,7 @@
   "$comment": "Tools installable with https://get.otfabric.io/<tool>. Edit here, then run `make registry`.",
   "version": 1,
   "tools": {
+    "adsctl": { "repo": "otfabric/adsctl", "kind": "cli", "protocol": "ADS", "summary": "Beckhoff ADS (TwinCAT): device info and state, symbols, read, write, watch and a simulated device." },
     "bacnetctl": { "repo": "otfabric/bacnetctl", "kind": "cli", "protocol": "BACnet", "summary": "BACnet/IP discovery, property read/write, COV, alarms, BBMD and a simulated device." },
     "canbusctl": { "repo": "otfabric/canbusctl", "kind": "cli", "protocol": "CAN", "summary": "CAN FD/XL, SocketCAN, ISO-TP and DBC: monitor, decode, capture, replay and simulate." },
     "canopenctl": { "repo": "otfabric/canopenctl", "kind": "cli", "protocol": "CANopen", "summary": "CANopen (CiA 301/402) discovery, SDO/PDO, NMT, EMCY, EDS and device simulation." },

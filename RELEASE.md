@@ -1,5 +1,14 @@
 # Release notes
 
+## v0.1.3
+
+**Date:** 2026-12-24
+**Previous release:** v0.1.2
+
+- New tool: `adsctl` (Beckhoff ADS, TwinCAT), from otfabric/adsctl.
+
+---
+
 ## v0.1.2
 
 **Date:** 2026-11-12

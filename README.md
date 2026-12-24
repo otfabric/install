@@ -82,6 +82,7 @@ The checksums file comes from the same GitHub release as the archive: it proves 
 <!-- tools:start -->
 | Tool | Kind | Protocol | Repository | Summary |
 |---|---|---|---|---|
+| `adsctl` | cli | ADS | [otfabric/adsctl](https://github.com/otfabric/adsctl) | Beckhoff ADS (TwinCAT): device info and state, symbols, read, write, watch and a simulated device. |
 | `bacnetctl` | cli | BACnet | [otfabric/bacnetctl](https://github.com/otfabric/bacnetctl) | BACnet/IP discovery, property read/write, COV, alarms, BBMD and a simulated device. |
 | `canbusctl` | cli | CAN | [otfabric/canbusctl](https://github.com/otfabric/canbusctl) | CAN FD/XL, SocketCAN, ISO-TP and DBC: monitor, decode, capture, replay and simulate. |
 | `canopenctl` | cli | CANopen | [otfabric/canopenctl](https://github.com/otfabric/canopenctl) | CANopen (CiA 301/402) discovery, SDO/PDO, NMT, EMCY, EDS and device simulation. |
